@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Value Truck Signature Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      background: #fff;
+      max-width: 700px;
+      margin: auto;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    textarea {
+      width: 100%;
+      height: 220px;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    #preview {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #fafafa;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Value Truck Signature Generator</h2>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name">
+
+    <label for="title">Title</label>
+    <input type="text" id="title">
+
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone">
+
+    <label for="email">Email</label>
+    <input type="text" id="email">
+
+    <label for="extension">Extension (optional)</label>
+    <input type="text" id="extension">
+
+    <button onclick="generateSignature()">Generate Signature</button>
+    <button onclick="copyToClipboard()">Copy Signature HTML</button>
+
+    <textarea id="output" placeholder="HTML signature will appear here..."></textarea>
+    <div id="preview"></div>
+  </div>
+
+  <script>
+    function formatPhone(phone) {
+      const cleaned = ('' + phone).replace(/\D/g, '');
+      const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+      return match ? `(${match[1]}) ${match[2]}-${match[3]}` : phone;
+    }
+
+    function generateSignature() {
+      const name = document.getElementById('name').value;
+      const title = document.getElementById('title').value;
+      const phoneRaw = document.getElementById('phone').value;
+      const phone = formatPhone(phoneRaw);
+      const email = document.getElementById('email').value;
+      const extension = document.getElementById('extension').value;
+      const extDisplay = extension ? ` x${extension}` : '';
+
+      const html = `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #000;">
+  <tr>
+    <td style="padding-right: 10px;">
+      <img src="https://valuetruck.com/wp-content/uploads/2024/04/value-truck-logo-black.png" alt="Value Truck Logo" width="150" height="90">
+    </td>
+    <td style="vertical-align: top;">
+      <table cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="font-size:16px; font-weight:bold;">${name}</td></tr>
+        <tr><td style="font-size:13px; color:#555;">${title}</td></tr>
+        <tr><td style="height: 4px; background-color: #ffb600; width: 100%;"></td></tr>
+        <tr><td style="padding-top: 6px;">
+          📞 <a href="tel:${phoneRaw}" style="color: #000; text-decoration: none;">${phone}${extDisplay}</a><br>
+          ✉️ <a href="mailto:${email}" style="color: #000; text-decoration: none;">${email}</a><br>
+          🌐 <a href="https://valuetruck.com" style="color: #000; text-decoration: none;">ValueTruck.com</a><br>
+          📍 <a href="https://www.google.com/maps/place/10542+S+Jordan+Gateway,+#210,+South+Jordan,+UT+84095" style="color: #000; text-decoration: none;">10542 S Jordan Gtwy, 210, South Jordan, UT 84096</a>
+        </td></tr>
+        <tr><td style="padding-top: 8px;">
+          <a href="https://www.facebook.com/ValueTruckOfAZ" style="text-decoration: none; margin-right: 5px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="16" height="16" style="vertical-align: middle;">
+          </a>
+          <a href="https://www.instagram.com/valuetruckofarizona/" style="text-decoration: none; margin-right: 5px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="16" height="16" style="vertical-align: middle;">
+          </a>
+          <a href="https://www.linkedin.com/company/value-truck-of-arizona/posts/?feedView=all" style="text-decoration: none;">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" width="16" height="16" style="vertical-align: middle;">
+          </a>
+        </td></tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+
+      document.getElementById('output').value = html;
+      document.getElementById('preview').innerHTML = html;
+    }
+
+    function copyToClipboard() {
+      const textarea = document.getElementById('output');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      alert('Signature HTML copied to clipboard!');
+    }
+  </script>
+</body>
+</html>
